@@ -411,10 +411,46 @@
       <span class="logo">MNØ</span>
       <div class="footer-meta">
         <p>© 2026 MNØ Studio — Alle rechten voorbehouden.</p>
+        <!-- Juridische links + Cookie-instellingen (opent de cookiebanner opnieuw zodat de keuze te wijzigen is) -->
+        <nav class="footer-links" aria-label="Juridisch">
+          <a href="/privacy/">Privacybeleid</a>
+          <a href="/voorwaarden/">Algemene voorwaarden</a>
+          <button type="button" id="cookieSettings" class="cookie-settings">Cookie-instellingen</button>
+        </nav>
         <p class="credit">Built by <a href="https://ttdigitaldesign.nl" target="_blank" rel="noopener">TT Digital Design</a></p>
       </div>
     </div>
   </footer>
+
+  <!-- Cookiebanner (AVG/GDPR): standaard verborgen, script.js toont hem alleen als er nog geen keuze is.
+       Beide knoppen zijn bewust even groot en even duidelijk (geen dark patterns). -->
+  <div id="cookieBanner" class="cookie-banner" role="dialog" aria-modal="false" aria-labelledby="cookieTitle" aria-describedby="cookieText" tabindex="-1" hidden>
+    <div class="cookie-inner">
+      <div class="cookie-copy">
+        <p id="cookieTitle" class="cookie-title">Cookies</p>
+        <p id="cookieText" class="cookie-text">MNØ Studio gebruikt alleen met jouw toestemming cookies voor anonieme statistieken. Weigeren is net zo makkelijk als accepteren. Lees ons <a href="/privacy/">privacybeleid</a>. Je keuze wijzig je altijd via ‘Cookie-instellingen’ onderaan de pagina.</p>
+      </div>
+      <div class="cookie-actions">
+        <button type="button" class="btn btn-ghost cookie-btn" data-cookie-choice="denied">Weigeren</button>
+        <button type="button" class="btn btn-ghost cookie-btn" data-cookie-choice="accepted">Accepteren</button>
+      </div>
+    </div>
+  </div>
+
+  <!--
+    Tracking / analytics (toekomstig): zet scripts ALTIJD zo neer, met type="text/plain" en data-consent="accepted".
+    Ze worden dan pas geladen (en uitgevoerd) als bezoekers op "Accepteren" klikken. Voorbeeld Google Analytics:
+
+    <script type="text/plain" data-consent="accepted" src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script type="text/plain" data-consent="accepted">
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX', { anonymize_ip: true });
+    </script>
+
+    Meta Pixel werkt hetzelfde: zet de pixel-code in een <script type="text/plain" data-consent="accepted">.
+  -->
 
   <script src="script.js"></script>
 </body>

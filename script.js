@@ -17,7 +17,8 @@ const WHATSAPP_NUMMER = '31614717444';
 const reserveForm = document.getElementById('reserveForm');
 const formMessage = document.getElementById('formMessage');
 
-reserveForm.addEventListener('submit', (e) => {
+// Het formulier bestaat alleen op de homepage; op privacy- en voorwaardenpagina's slaan we dit over
+if (reserveForm) reserveForm.addEventListener('submit', (e) => {
   e.preventDefault();
   const naam = document.getElementById('naam').value.trim();
   const contact = document.getElementById('contact').value.trim();
@@ -99,3 +100,96 @@ if ('IntersectionObserver' in window && revealItems.length) {
 
   revealItems.forEach((item) => revealObserver.observe(item));
 }
+
+// ==========================================================================
+// Cookiebanner (AVG/GDPR)
+// Keuze staat in localStorage onder 'mno_cookie_consent': 'accepted' of 'denied'.
+// Zonder keuze (of na 'Cookie-instellingen') tonen we de banner; tracking laadt alleen na 'accepted'.
+// ==========================================================================
+(() => {
+  const CONSENT_KEY = 'mno_cookie_consent';
+  const banner = document.getElementById('cookieBanner');
+  const settingsBtn = document.getElementById('cookieSettings');
+
+  // Opslag lezen/schrijven: in privémodus of bij geblokkeerde opslag kan localStorage een fout geven
+  const getConsent = () => {
+    try {
+      const value = localStorage.getItem(CONSENT_KEY);
+      return value === 'accepted' || value === 'denied' ? value : null;
+    } catch (err) {
+      return null;
+    }
+  };
+
+  const setConsent = (value) => {
+    try {
+      localStorage.setItem(CONSENT_KEY, value);
+    } catch (err) {
+      // Opslaan mislukt: de keuze geldt dan alleen voor dit bezoek
+    }
+  };
+
+  // Tracking: scripts met type="text/plain" data-consent="accepted" worden pas geladen na toestemming
+  const loadTracking = () => {
+    document
+      .querySelectorAll('script[type="text/plain"][data-consent="accepted"]')
+      .forEach((placeholder) => {
+        const script = document.createElement('script');
+        // Alle attributen overnemen (src, async, defer, id, ...), behalve de blokkerende type en data-consent
+        Array.from(placeholder.attributes).forEach((attr) => {
+          if (attr.name !== 'type' && attr.name !== 'data-consent') {
+            script.setAttribute(attr.name, attr.value);
+          }
+        });
+        script.text = placeholder.text;
+        placeholder.replaceWith(script);
+      });
+  };
+
+  // Banner tonen en verbergen
+  const showBanner = () => {
+    if (!banner) return;
+    banner.hidden = false;
+  };
+
+  const hideBanner = () => {
+    if (banner) banner.hidden = true;
+  };
+
+  // Keuze verwerken: opslaan, banner sluiten, bij 'accepted' direct tracking laden
+  const handleChoice = (value) => {
+    const previous = getConsent();
+    setConsent(value);
+    hideBanner();
+
+    if (value === 'accepted') {
+      loadTracking();
+    } else if (previous === 'accepted') {
+      // Al geladen scripts kunnen niet worden teruggedraaid: pagina herladen zodat er niets meer actief is
+      window.location.reload();
+    }
+  };
+
+  // Knoppen Accepteren / Weigeren
+  if (banner) {
+    banner.querySelectorAll('[data-cookie-choice]').forEach((btn) => {
+      btn.addEventListener('click', () => handleChoice(btn.getAttribute('data-cookie-choice')));
+    });
+  }
+
+  // Footerlink 'Cookie-instellingen': banner opnieuw openen en focus erheen brengen
+  if (settingsBtn) {
+    settingsBtn.addEventListener('click', () => {
+      showBanner();
+      if (banner) banner.focus();
+    });
+  }
+
+  // Bij het laden: bestaande keuze toepassen of banner tonen
+  const consent = getConsent();
+  if (consent === 'accepted') {
+    loadTracking();
+  } else if (consent === null) {
+    showBanner();
+  }
+})();
