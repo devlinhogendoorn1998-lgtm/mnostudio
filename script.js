@@ -1,30 +1,53 @@
-// Knoppen bij de 4 figuren koppelen aan het formulier
-const reserveButtons = document.querySelectorAll('.reserve-btn');
-const keuzeSelect = document.getElementById('keuze');
-const dropSection = document.getElementById('drop');
-
-reserveButtons.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const selectedItem = btn.getAttribute('data-item');
-    keuzeSelect.value = selectedItem;
-    dropSection.scrollIntoView({ behavior: 'smooth' });
-  });
-});
-
+// ==========================================================================
+// SECTION: Configuratie
 // Aanvragen gaan via WhatsApp naar dit nummer (landcode 31, zonder de eerste 0)
+// ==========================================================================
 const WHATSAPP_NUMMER = '31614717444';
 
-const reserveForm = document.getElementById('reserveForm');
+// ==========================================================================
+// SECTION: Aanvraagformulier (custom aanvraag → WhatsApp)
+// Het formulier bestaat alleen op de homepage; op privacy- en voorwaardenpagina's slaan we dit over.
+// Veld toevoegen? Voeg het toe in index.html en neem het hieronder op in `bericht`.
+// ==========================================================================
+const requestForm = document.getElementById('requestForm');
 const formMessage = document.getElementById('formMessage');
 
-// Het formulier bestaat alleen op de homepage; op privacy- en voorwaardenpagina's slaan we dit over
-if (reserveForm) reserveForm.addEventListener('submit', (e) => {
+const akkoord = document.getElementById('akkoord');
+const AKKOORD_MELDING = 'Vink dit aan om je aanvraag te kunnen versturen.';
+
+// Verplicht vinkje (vooruitbetaling + geen retour bij maatwerk): eigen Nederlandse melding bij ontbrekend vinkje
+if (akkoord) {
+  akkoord.addEventListener('invalid', () => akkoord.setCustomValidity(AKKOORD_MELDING));
+  akkoord.addEventListener('change', () => akkoord.setCustomValidity(''));
+}
+
+if (requestForm) requestForm.addEventListener('submit', (e) => {
   e.preventDefault();
+
+  // Vangnet naast het HTML-attribuut `required`: zonder vinkje wordt er nooit iets verstuurd
+  if (akkoord && !akkoord.checked) {
+    akkoord.setCustomValidity(AKKOORD_MELDING);
+    akkoord.reportValidity();
+    return;
+  }
+
   const naam = document.getElementById('naam').value.trim();
   const contact = document.getElementById('contact').value.trim();
-  const keuze = keuzeSelect.value;
+  const soort = document.getElementById('soort').value;
+  const formaat = document.getElementById('formaat').value;
+  const aantal = document.getElementById('aantal').value;
+  const idee = document.getElementById('idee').value.trim();
 
-  const bericht = `Nieuwe MNØ aanvraag\nNaam: ${naam}\nContact: ${contact}\nKeuze: ${keuze}`;
+  const bericht =
+    `Nieuwe MNØ custom aanvraag\n` +
+    `Naam: ${naam}\n` +
+    `Contact: ${contact}\n` +
+    `Soort stuk: ${soort}\n` +
+    `Gewenst formaat: ${formaat}\n` +
+    `Gewenst aantal: ${aantal}\n` +
+    `Idee: ${idee}\n` +
+    `Akkoord: vooruitbetaling, geen retour bij maatwerk ✓\n\n` +
+    `Foto's of referenties stuur ik hieronder mee.`;
   const url = `https://wa.me/${WHATSAPP_NUMMER}?text=${encodeURIComponent(bericht)}`;
   window.open(url, '_blank', 'noopener');
 
@@ -35,12 +58,63 @@ if (reserveForm) reserveForm.addEventListener('submit', (e) => {
   link.rel = 'noopener';
   link.textContent = 'Opent WhatsApp niet? Klik hier.';
 
-  formMessage.textContent = `Bijna klaar ${naam}! Druk in WhatsApp op verzenden om je aanvraag voor ${keuze} te versturen. `;
+  formMessage.textContent = `Bijna klaar ${naam}! Druk in WhatsApp op verzenden om je aanvraag te versturen en stuur gerust je foto's of schetsen mee. `;
   formMessage.append(link);
-  reserveForm.reset();
+  requestForm.reset();
 });
 
-// Mobiel menu: de knop klapt de navigatie open en dicht (alleen zichtbaar op kleine schermen)
+// ==========================================================================
+// SECTION: Galerij-lightbox
+// Alleen items in .gallery-item met een echte <img class="media-img"> worden klikbaar.
+// Placeholders (zonder foto) blijven gewoon statisch.
+// ==========================================================================
+const lightbox = document.getElementById('lightbox');
+
+if (lightbox && typeof lightbox.showModal === 'function') {
+  const lightboxImg = lightbox.querySelector('.lightbox-img');
+  const lightboxCaption = lightbox.querySelector('.lightbox-caption');
+  const lightboxClose = lightbox.querySelector('.lightbox-close');
+
+  // Foto + bijschrift in de lightbox zetten en tonen
+  const openLightbox = (item) => {
+    const img = item.querySelector('img.media-img');
+    if (!img) return;
+    lightboxImg.src = img.currentSrc || img.src;
+    lightboxImg.alt = img.alt;
+    const caption = item.querySelector('figcaption');
+    lightboxCaption.textContent = caption
+      ? Array.from(caption.children).map((part) => part.textContent.trim()).join(' · ')
+      : '';
+    lightbox.showModal();
+  };
+
+  document.querySelectorAll('.gallery-item').forEach((item) => {
+    if (!item.querySelector('img.media-img')) return;
+
+    item.classList.add('is-zoomable');
+    item.tabIndex = 0;
+    item.setAttribute('role', 'button');
+    item.setAttribute('aria-label', 'Vergroot foto');
+
+    item.addEventListener('click', () => openLightbox(item));
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(item);
+      }
+    });
+  });
+
+  // Sluiten: kruisje, klik naast de foto (op de achtergrond van het dialoogvenster); Escape werkt standaard
+  lightboxClose.addEventListener('click', () => lightbox.close());
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) lightbox.close();
+  });
+}
+
+// ==========================================================================
+// SECTION: Mobiel menu
+// De knop klapt de navigatie open en dicht (alleen zichtbaar op kleine schermen)
 const navbar = document.querySelector('.navbar');
 const navToggle = document.querySelector('.nav-toggle');
 
@@ -79,7 +153,9 @@ if (navbar && navToggle) {
   });
 }
 
-// Scroll-reveal: elementen met .reveal faden zacht in zodra ze in beeld komen.
+// ==========================================================================
+// SECTION: Scroll-reveal
+// Elementen met .reveal faden zacht in zodra ze in beeld komen.
 // Zonder IntersectionObserver blijft alles gewoon direct zichtbaar.
 const revealItems = document.querySelectorAll('.reveal');
 
@@ -102,7 +178,7 @@ if ('IntersectionObserver' in window && revealItems.length) {
 }
 
 // ==========================================================================
-// Cookiebanner (AVG/GDPR)
+// SECTION: Cookiebanner (AVG/GDPR)
 // Keuze staat in localStorage onder 'mno_cookie_consent': 'accepted' of 'denied'.
 // Zonder keuze (of na 'Cookie-instellingen') tonen we de banner; tracking laadt alleen na 'accepted'.
 // ==========================================================================

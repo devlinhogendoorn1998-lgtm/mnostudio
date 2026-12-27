@@ -1,8 +1,9 @@
 /* ==========================================================================
    MNØ Studio — stylesheet
    Opbouw: 1 Tokens · 2 Basis · 3 Navigatie · 4 Hero · 5 Knoppen · 6 Media
-           7 Secties · 8 Kaarten · 9 Proces · 10 Drop-formulier · 11 Footer (+11b Cookiebanner)
-           12 Animaties · 13 Responsive
+           7 Secties · 8 Aanbod (+8b Portfolio-galerij, lightbox, CTA-strip) · 9 Proces (+9b Over)
+           10 Aanvraagformulier · 11 Footer (+11b Cookiebanner) · 12 Animaties · 13 Responsive
+           14 Mobiel
    ========================================================================== */
 
 /* 1. Tokens */
@@ -467,18 +468,10 @@ body {
   border-radius: inherit;
 }
 
-.hero-placeholder {
-  height: clamp(320px, 42vw, 520px);
-}
-
-/* Hero-foto (800x600): volledige foto tonen, geen vaste hoogte */
+/* Hero-foto (desktop 1600x1382, mobiel 800x691): volledige foto tonen in de eigen beeldverhouding, niet bijsnijden */
 .hero-visual .media-img {
   height: auto;
-  aspect-ratio: 4 / 3;
-}
-
-.hero-placeholder,
-.hero-visual .media-img {
+  aspect-ratio: 1600 / 1382;
   border-radius: var(--radius);
   box-shadow: 0 40px 120px -30px rgba(120, 130, 255, 0.25), inset 0 0 0 1px var(--border);
 }
@@ -524,150 +517,318 @@ body {
 }
 
 
-/* 8. Kaarten */
-.card-grid {
+/* ==========================================================================
+   8. Aanbod: kaarten, formaatregel en principes
+   ========================================================================== */
+.offer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.offer-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--glass), var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 40px 30px 32px;
+  transition: transform 0.6s var(--ease), border-color 0.5s var(--ease), box-shadow 0.6s var(--ease);
+}
+
+.offer-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-strong);
+  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.9), 0 0 40px -12px var(--glow);
+}
+
+.offer-index {
+  display: block;
+  margin-bottom: 22px;
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  line-height: 1;
+  background-image: var(--chrome);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  opacity: 0.85;
+}
+
+.offer-card h3 {
+  margin-bottom: 12px;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+
+.offer-card p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.offer-list {
+  list-style: none;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.offer-list li {
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+/* Formaatregel onder de kaarten */
+.size-note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  padding: 26px 24px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--glass);
+}
+
+.size-note-main {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.size-note-main strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  letter-spacing: 0.02em;
+  color: var(--text);
+  margin-right: 6px;
+}
+
+.size-note-sub {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Principes: wel / niet */
+.principles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.principle {
+  padding: 32px 30px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--glass), var(--card);
+}
+
+/* Set / aantal-blok: gestippelde rand, tekst in plaats van een lijst */
+.principle-set {
+  border-style: dashed;
+  border-color: var(--border-strong);
+  background: transparent;
+}
+
+.principle-set p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.principle h3 {
+  margin-bottom: 18px;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.principle ul {
+  list-style: none;
+}
+
+.principle li {
+  position: relative;
+  padding: 8px 0 8px 28px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.principle li::before {
+  position: absolute;
+  left: 0;
+  top: 8px;
+  font-weight: 700;
+}
+
+.principle-yes li {
+  color: var(--text);
+}
+
+.principle-yes li::before {
+  content: "✓";
+  color: var(--success);
+}
+
+/* ==========================================================================
+   8b. Portfolio-galerij
+   Grid van 4 kolommen: de eerste foto (--featured) beslaat 2x2, de rest 1x1.
+   ========================================================================== */
+.gallery-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
 }
 
-.card {
-  --tone: #e5e7eb;
-  position: relative;
-  background: var(--glass), var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  transition: transform 0.6s var(--ease), border-color 0.5s var(--ease), box-shadow 0.6s var(--ease);
-}
-
-/* Glow in de kleur van het figuur (--tone) */
-.card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(circle at 50% 0%, var(--tone), transparent 60%);
-  opacity: 0;
-  transition: opacity 0.6s var(--ease);
-  pointer-events: none;
-  mix-blend-mode: soft-light;
-}
-
-.card:hover {
-  transform: translateY(-8px);
-  border-color: color-mix(in srgb, var(--tone) 55%, transparent);
-  box-shadow:
-    0 30px 60px -24px rgba(0, 0, 0, 0.9),
-    0 0 40px -8px color-mix(in srgb, var(--tone) 35%, transparent);
-}
-
-.card:hover::before {
-  opacity: 0.35;
-}
-
-.card-media {
-  position: relative;
-  overflow: hidden;
-}
-
-.card-img {
-  height: 240px;
-}
-
-/* Productfoto's (600x800, staand): volledige figuur tonen */
-.card-media .media-img {
-  height: auto;
-  aspect-ratio: 3 / 4;
-  border-bottom: 1px solid var(--border);
-}
-
-.card-img,
-.card-media .media-img {
-  transition: transform 0.8s var(--ease);
-}
-
-.card-img {
-  border-radius: 0;
-  border: none;
-  border-bottom: 1px solid var(--border);
-}
-
-.card:hover .card-media .media-img {
-  transform: scale(1.05);
-}
-
-.card-index {
-  position: absolute;
-  top: 12px;
-  left: 14px;
-  z-index: 1;
-  font-family: var(--font-display);
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
-  color: var(--text);
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(5, 5, 7, 0.55);
-  border: 1px solid var(--border-strong);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-}
-
-.card-body {
-  position: relative;
-  padding: 22px 20px 20px;
-}
-
-.card-top {
+.gallery-item {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 10px;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
 }
 
-.card-top h3 {
+.gallery-item > .media-img,
+.gallery-item > .image-placeholder {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.gallery-item--featured {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* Uitgelichte foto vult de volledige hoogte van de 2 rijen */
+.gallery-item--featured > .media-img,
+.gallery-item--featured > .image-placeholder {
+  flex: 1 1 0;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+
+.gallery-caption {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  line-height: 1.1;
+  padding: 0 4px;
 }
 
-.card-id {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  color: var(--muted);
-}
-
-.card-name {
+.gallery-title {
   font-family: var(--font-display);
-  font-size: 1.55rem;
+  font-size: 0.95rem;
   letter-spacing: 0.02em;
-  background-image: linear-gradient(135deg, #ffffff, var(--tone));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
 }
 
-.price {
-  font-weight: 700;
-  font-size: 0.9rem;
-  color: var(--text);
-  padding-top: 2px;
-  white-space: nowrap;
-}
-
-.card-body p {
-  font-size: 0.8rem;
-  letter-spacing: 0.03em;
+.gallery-meta {
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
   color: var(--muted);
 }
 
-/* Teaser voor volgende drop */
-.next-drop {
+/* Klikbare foto's (script.js zet .is-zoomable bij een echte <img>) */
+.gallery-item.is-zoomable {
+  cursor: zoom-in;
+}
+
+.gallery-item.is-zoomable .media-img {
+  transition: filter 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+
+.gallery-item.is-zoomable:hover .media-img,
+.gallery-item.is-zoomable:focus-visible .media-img {
+  filter: brightness(1.1);
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.9), 0 0 40px -10px var(--glow);
+}
+
+.gallery-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  margin-top: 56px;
+  text-align: center;
+}
+
+.gallery-cta p {
+  color: var(--muted);
+}
+
+/* Lightbox (grote foto) */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  max-width: 94vw;
+  max-height: 94vh;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  text-align: center;
+  overflow: visible;
+}
+
+.lightbox::backdrop {
+  background: rgba(3, 3, 5, 0.92);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.lightbox-img {
+  display: block;
+  max-width: 94vw;
+  max-height: 82vh;
+  margin: 0 auto;
+  border-radius: var(--radius);
+  box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.9);
+}
+
+.lightbox-caption {
+  margin-top: 14px;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -52px;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  background: var(--glass);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.3s var(--ease);
+}
+
+.lightbox-close:hover {
+  border-color: var(--text);
+}
+
+/* Call-to-action strip onder het proces */
+.cta-strip {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -679,21 +840,21 @@ body {
   background: var(--glass);
 }
 
-.next-drop-label {
+.cta-strip-label {
   font-family: var(--font-display);
   font-size: 0.8rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
-.next-drop-text {
+.cta-strip-text {
   flex: 1;
   min-width: 200px;
   font-size: 0.88rem;
   color: var(--muted);
 }
 
-.next-drop-link {
+.cta-strip-link {
   color: var(--text);
   text-decoration: none;
   font-size: 0.74rem;
@@ -703,69 +864,14 @@ body {
   transition: letter-spacing 0.4s var(--ease);
 }
 
-.next-drop-link:hover {
+.cta-strip-link:hover {
   letter-spacing: 0.2em;
-}
-
-
-/* Prijsregel + levertijd onder de kaarten */
-.price-note {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  margin-top: 28px;
-  padding: 24px;
-  text-align: center;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--glass);
-}
-
-.price-note-prices {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: baseline;
-  gap: 8px 24px;
-  font-size: 0.9rem;
-  color: var(--muted);
-}
-
-.price-note-prices strong {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 1.4rem;
-  letter-spacing: 0.02em;
-  color: var(--text);
-  margin-right: 6px;
-}
-
-.price-note-sep {
-  width: 1px;
-  height: 20px;
-  background: var(--border-strong);
-  align-self: center;
-}
-
-.price-note-delivery {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-@media (max-width: 600px) {
-  .price-note-sep {
-    display: none;
-  }
 }
 
 /* 9. Proces */
 .process-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 20px;
 }
 
@@ -774,7 +880,7 @@ body {
   background: var(--glass), var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 36px 30px;
+  padding: 36px 26px;
   transition: transform 0.6s var(--ease), border-color 0.5s var(--ease);
 }
 
@@ -839,8 +945,8 @@ body {
   margin-top: 22px;
 }
 
-/* 10. Drop-formulier */
-.drop-box {
+/* 10. Aanvraagformulier (custom aanvraag) */
+.request-box {
   position: relative;
   background: var(--glass), var(--bg-alt);
   border: 1px solid var(--border-strong);
@@ -851,31 +957,34 @@ body {
   box-shadow: 0 50px 120px -50px rgba(120, 130, 255, 0.3);
 }
 
-.drop-box h2 {
+.request-box h2 {
   font-family: var(--font-display);
   font-size: clamp(1.9rem, 4vw, 2.8rem);
   line-height: 1.05;
   margin-bottom: 14px;
 }
 
-.drop-box p {
+.request-box > p {
   color: var(--muted);
   margin-bottom: 32px;
 }
 
-.drop-form {
+.request-form {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
+  text-align: left;
 }
 
-.drop-form select,
-.drop-form button {
+.request-form .field-wide,
+.request-form textarea,
+.request-form button {
   grid-column: span 2;
 }
 
-.drop-form input,
-.drop-form select {
+.request-form input,
+.request-form select,
+.request-form textarea {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border);
   color: var(--text);
@@ -886,24 +995,109 @@ body {
   transition: border-color 0.3s var(--ease), background 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
 
-.drop-form input::placeholder {
+.request-form textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.5;
+}
+
+.request-form input::placeholder,
+.request-form textarea::placeholder {
   color: var(--muted);
 }
 
-.drop-form input:hover,
-.drop-form select:hover {
+/* Maatwerk-voorwaarde boven het formulier */
+.policy-note {
+  margin-bottom: 28px;
+  padding: 24px 26px;
+  text-align: left;
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--text);
+  border-radius: var(--radius-sm);
+  background: var(--glass);
+}
+
+.policy-note h3 {
+  margin-bottom: 10px;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.policy-note p {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+/* Verplicht vinkje vlak boven de verzendknop */
+.consent-check {
+  grid-column: span 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: border-color 0.3s var(--ease), background 0.3s var(--ease);
+}
+
+.consent-check:hover {
   border-color: var(--border-strong);
 }
 
-.drop-form input:focus,
-.drop-form select:focus {
+/* Hogere specificiteit dan `.request-form input`, zodat padding/min-height/rand van tekstvelden het vinkje niet vervormen */
+.request-form .consent-check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  margin-top: 1px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  accent-color: #ffffff;
+  cursor: pointer;
+}
+
+.consent-check:has(input:checked) {
+  border-color: var(--success);
+}
+
+.consent-check:has(input:focus-visible) {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+/* Placeholder-optie van de selects ziet er uit als een placeholder */
+.request-form select:invalid {
+  color: var(--muted);
+}
+
+.request-form input:hover,
+.request-form select:hover,
+.request-form textarea:hover {
+  border-color: var(--border-strong);
+}
+
+.request-form input:focus,
+.request-form select:focus,
+.request-form textarea:focus {
   outline: none;
   border-color: var(--text);
   background: rgba(255, 255, 255, 0.06);
   box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.08);
 }
 
-.drop-form select option {
+.request-form select option {
   background: var(--bg-alt);
   color: var(--text);
 }
@@ -917,6 +1111,31 @@ body {
 
 .form-message a {
   color: inherit;
+}
+
+.request-points {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+  list-style: none;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.request-points li {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.request-points li::before {
+  content: "✓";
+  margin-right: 8px;
+  color: var(--success);
 }
 
 /* 11. Footer */
@@ -1204,8 +1423,8 @@ body {
   transform: none;
 }
 
-/* .card heeft eigen hover-transform: na reveal weer vrijgeven */
-.js-reveal .card.reveal.is-visible {
+/* .offer-card heeft eigen hover-transform: na reveal weer vrijgeven */
+.js-reveal .offer-card.reveal.is-visible {
   transition: opacity 0.9s var(--ease), transform 0.6s var(--ease),
     border-color 0.5s var(--ease), box-shadow 0.6s var(--ease);
 }
@@ -1215,8 +1434,8 @@ body {
 }
 
 /* Hover moet de reveal-reset (transform: none) kunnen overschrijven */
-.js-reveal .card.reveal.is-visible:hover {
-  transform: translateY(-8px);
+.js-reveal .offer-card.reveal.is-visible:hover {
+  transform: translateY(-6px);
 }
 
 .js-reveal .process-step.reveal.is-visible:hover {
@@ -1243,7 +1462,8 @@ body {
 
 /* 13. Responsive */
 @media (max-width: 1080px) {
-  .card-grid {
+  /* 4 stappen worden 2x2 */
+  .process-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -1253,8 +1473,25 @@ body {
     grid-template-columns: 1fr;
   }
 
+  .offer-grid,
+  .principles,
   .process-grid {
     grid-template-columns: 1fr;
+  }
+
+  /* Galerij: 2 kolommen, uitgelichte foto over de volle breedte met vaste verhouding */
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-item--featured {
+    grid-row: auto;
+  }
+
+  .gallery-item--featured > .media-img,
+  .gallery-item--featured > .image-placeholder {
+    flex: none;
+    aspect-ratio: 16 / 10;
   }
 
   .about-grid {
@@ -1280,18 +1517,33 @@ body {
     flex-wrap: wrap;
   }
 
-  .card-grid,
-  .drop-form {
+  .gallery-grid,
+  .request-form {
     grid-template-columns: 1fr;
   }
 
-  .drop-form select,
-  .drop-form button {
+  .gallery-item--featured {
+    grid-column: auto;
+  }
+
+  .request-form .field-wide,
+  .request-form textarea,
+  .request-form button,
+  .consent-check {
     grid-column: span 1;
   }
 
-  .drop-box {
+  .policy-note {
+    padding: 20px 18px;
+  }
+
+  .request-box {
     padding: 28px 20px;
+  }
+
+  .offer-card,
+  .principle {
+    padding: 28px 22px;
   }
 
   .footer {
@@ -1371,11 +1623,15 @@ body {
   }
 
   /* Leesbaarheid: lopende tekst minimaal 16px */
-  .card-body p,
+  .offer-card p,
   .process-step p,
-  .price,
-  .next-drop-text,
-  .price-note-prices,
+  .principle li,
+  .principle-set p,
+  .policy-note p,
+  .consent-check,
+  .gallery-meta,
+  .cta-strip-text,
+  .size-note-main,
   .footer-inner,
   .footer-meta .credit {
     font-size: 1rem;
@@ -1393,9 +1649,9 @@ body {
   /* Kleine hoofdletter-labels: decoratief, nooit kleiner dan 12px */
   .badge,
   .section-tag,
-  .card-index,
-  .card-id,
-  .hero-stats span {
+  .hero-stats span,
+  .offer-list li,
+  .request-points li {
     font-size: 0.75rem;
   }
 
@@ -1403,7 +1659,7 @@ body {
     letter-spacing: 0.14em;
   }
 
-  .price-note-delivery {
+  .size-note-sub {
     font-size: 0.8125rem;
     letter-spacing: 0.1em;
   }
@@ -1421,7 +1677,7 @@ body {
     text-align: center;
   }
 
-  .next-drop-link {
+  .cta-strip-link {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -1429,11 +1685,11 @@ body {
     letter-spacing: 0.08em;
   }
 
-  .next-drop-link:hover {
+  .cta-strip-link:hover {
     letter-spacing: 0.08em;
   }
 
-  .next-drop-label {
+  .cta-strip-label {
     font-size: 1rem;
   }
 
@@ -1453,8 +1709,9 @@ body {
   }
 
   /* Formulier: 16px voorkomt het inzoomen van iOS Safari bij focus */
-  .drop-form input,
-  .drop-form select {
+  .request-form input,
+  .request-form select,
+  .request-form textarea {
     min-height: 48px;
     font-size: 1rem;
   }

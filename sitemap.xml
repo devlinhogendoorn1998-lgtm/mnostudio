@@ -5,11 +5,8 @@
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
-    <image:image><image:loc>https://mnostudio.nl/images/mnocompleet800.webp</image:loc></image:image>
-    <image:image><image:loc>https://mnostudio.nl/images/MNOOrigin.webp</image:loc></image:image>
-    <image:image><image:loc>https://mnostudio.nl/images/MNOShade.webp</image:loc></image:image>
-    <image:image><image:loc>https://mnostudio.nl/images/MNOVectr.webp</image:loc></image:image>
-    <image:image><image:loc>https://mnostudio.nl/images/MNOChrome.webp</image:loc></image:image>
+    <!-- Voeg hier de portfolio-foto's toe zodra ze online staan, bijv.:
+    <image:image><image:loc>https://mnostudio.nl/images/portfolio-01.webp</image:loc></image:image> -->
   </url>
   <url>
     <loc>https://mnostudio.nl/privacy/</loc>
